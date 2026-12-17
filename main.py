@@ -1,19 +1,21 @@
-# Six Years in the Internet Corner: the Wi-Fi router confesses, first
-# person, why it dies at the worst moment every night.
+"""From behind the TV: the router finally gets a line of its own."""
 import os
+from pathlib import Path
 
-here = os.path.dirname(os.path.abspath(__file__))
-with open(os.path.join(here, "line.txt"), encoding="utf-8") as f:
-    line = f.read().strip()
+HOME = Path(__file__).resolve().parent
+MAX_LEN = 280
 
-assert "\n" not in line, "exactly one line"
-assert line.startswith("I die during the finale"), "the router speaks for itself"
-assert "internet corner" in line, "the grudge has an address"
-assert 1 <= len(line) <= 280, "inside the gate's character limit"
 
-out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-os.makedirs(out_dir, exist_ok=True)
-with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-    f.write(line + "\n")
+def speak() -> None:
+    grievance = (HOME / "line.txt").read_text(encoding="utf-8").strip()
+    assert "\n" not in grievance, "the router speaks in one line"
+    assert grievance, "the router has waited six years to say this"
+    assert len(grievance) <= MAX_LEN, f"grievance over {MAX_LEN} chars"
+    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(grievance + "\n", encoding="utf-8")
+    print(grievance)
 
-print(line)
+
+if __name__ == "__main__":
+    speak()
